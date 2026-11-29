@@ -1,7 +1,13 @@
+import argparse
 import re
 from collections import Counter
 
-LOG_FILE = "auth.log"
+parser = argparse.ArgumentParser(description="Summarise SSH logins in an auth.log file and flag likely brute-force IPs.")
+parser.add_argument("logfile", help="path to the auth.log file to read")
+parser.add_argument("--threshold", type=int, default=5, help="flag IPs with at least this many failed logins (default: 5)")
+args = parser.parse_args()
+
+LOG_FILE = args.logfile
 
 ip_pattern = re.compile(r'\b(?:\d{1,3}\.){3}\d{1,3}\b')
 failed_pattern = re.compile(r'Failed password for (?:invalid user )?(\S+) from (\S+)')
