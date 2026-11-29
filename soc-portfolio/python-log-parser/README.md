@@ -1,6 +1,6 @@
 # Python Log Parser
 
-This is my first real Python project. I'm learning to become a SOC analyst, and I wanted to understand what a log file actually looks like before I touch tools like Splunk or Sentinel. So I wrote a small script that reads an SSH `auth.log` file and tells me what's going on in it.
+This is my first real Python project. I'm learning to become a security analyst, and I wanted to understand what a log file actually looks like before I touched tools like Splunk or Sentinel. So I wrote a small script that reads an SSH `auth.log` file and summarises it.
 
 ## What it does
 
@@ -10,17 +10,21 @@ It reads the log line by line and pulls out:
 - which IP addresses failed the most (the likely attackers)
 - which usernames were targeted the most
 
+It also flags any IP with at least a set number of failed logins, so it works as a small brute-force detection.
+
 The sample log is made up. The IPs come from ranges reserved for documentation, so nothing in here is real.
 
 ## How to run it
 
-Make sure Python 3 is installed, put `auth.log` in the same folder, then run:
+Make sure Python 3 is installed, then give it the log file and, if you want, a threshold:
 
 ```
-python log_parser.py
+python log_parser.py auth.log
+python log_parser.py auth.log --threshold 3
+python log_parser.py --help
 ```
 
-You should see a summary like this:
+The threshold is 5 failed logins unless you set it. On the sample log you should see:
 
 ```
 === AUTH LOG SUMMARY ===
@@ -37,14 +41,25 @@ Most targeted usernames:
   root               3
   admin              1
   test               1
+
+Flagged IPs (3 or more failed logins):
+  [ALERT] 203.0.113.5        3 failed logins
 ```
+
+With the default threshold of 5, the flagged list says `None`, because no IP in the sample reaches 5 failures.
 
 ## What I learned
 
 - Reading files in Python and looping through them
-- Using regex to pull IPs and usernames out of messy text. I found out that the "invalid user" lines break a simple pattern, so I had to handle them separately
+- Using regex to pull IPs and usernames out of messy text. Lines with "invalid user" broke my first pattern, so I made those words optional in the regex
 - Counting things quickly with `collections.Counter`
+- Taking a file path and options from the command line with `argparse`
+
+## Update
+
+I came back to this script to make it more useful. It now takes any log file as an argument instead of only reading `auth.log` from its own folder, and it flags IPs over a threshold you can change. I tested both cases: it stays quiet at the default of 5 and flags `203.0.113.5` at 3.
 
 ## What's next
 
-I want to let the script accept any log file as an argument, and later flag IPs with a lot of failed logins automatically.
+- Flag a failed-then-successful login from the same IP, which would mean the brute force worked
+- Add a time window, for example 5 failures in 5 minutes, like my Splunk and Sentinel rules
