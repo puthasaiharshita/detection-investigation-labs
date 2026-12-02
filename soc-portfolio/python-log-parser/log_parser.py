@@ -45,3 +45,11 @@ for ip, n in failed_ips.most_common(5):
 print("\nMost targeted usernames:")
 for user, n in failed_users.most_common(5):
     print(f"  {user:<18} {n}")
+
+print(f"\nFlagged IPs ({args.threshold} or more failed logins):")
+flagged = [(ip, n) for ip, n in failed_ips.most_common() if n >= args.threshold]
+if flagged:
+    for ip, n in flagged:
+        print(f"  [ALERT] {ip:<18} {n} failed logins")
+else:
+    print("  None")
