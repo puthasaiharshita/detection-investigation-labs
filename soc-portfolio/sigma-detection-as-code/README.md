@@ -1,6 +1,6 @@
 # Detection-as-Code with Sigma (Sentinel + Splunk)
 
-![Sigma detection CI](https://github.com/puthasaiharshita/security-labs/actions/workflows/sigma-ci.yml/badge.svg)
+[![Sigma detection CI](https://github.com/puthasaiharshita/detection-investigation-labs/actions/workflows/sigma-ci.yml/badge.svg)](https://github.com/puthasaiharshita/detection-investigation-labs/actions/workflows/sigma-ci.yml)
 
 I wrote six Windows detections as vendor-neutral Sigma rules, converted them to KQL for Microsoft Sentinel and SPL for Splunk, and tested every KQL query against real attack logs from my lab. A GitHub Actions workflow validates and converts every rule on each push.
 
