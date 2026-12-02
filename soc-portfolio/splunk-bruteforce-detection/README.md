@@ -113,9 +113,10 @@ index=wineventlog sourcetype="WinEventLog:Security" (EventCode=4625 OR EventCode
 <br>
 <p align="center">
 <img src="screenshots/06-success-after-failure.png"><br>
-<em>Checking whether any failed source later managed a successful logon.</em>
+<em>Checking whether any source with failed logons also had a successful one.</em>
 </p>
 <br>
+This query only checks that the same source and account had at least one failure and one success in the search window. It doesn't check that the success came after the failures, or how soon after. A stricter version would sort the events by time and look for a 4624 within a few minutes of the last 4625, for example with `streamstats`.
 
 No results. As far as the logs show, DC01 never actually got into the Administrator account on Client01, it just kept failing.
 
