@@ -196,7 +196,7 @@ This was a simulated attack that I ran myself, and the detection logic found it 
 ## Limitations
 
 - This is a single lab machine and a harmless command, so the rule has not been tested against real-world noise. Plenty of legitimate software also uses encoded commands, so in production it would produce false positives that need tuning.
-- The rule matches on the command line text, so an attacker who avoids `-EncodedCommand` or its short forms would get past it.
+- The rule matches on the command line text. The hunt catches `-enc` and `-EncodedCommand`, but PowerShell also accepts shorter forms such as `-e` and `-ec`, which it would miss. The decode and timeline queries only match the full `-EncodedCommand`, so a payload passed with `-enc` would appear in the hunt but not be decoded.
 - Command line logging was turned on locally with `auditpol` and a registry value, because DC01 was off and Group Policy couldn't be updated.
 - I only remember running the command once, but Sentinel recorded two matching events 16 minutes apart. I didn't investigate why, so I'm reporting what the logs show and not guessing.
 - I created and enabled the analytics rule but did not confirm that it triggered an alert.
