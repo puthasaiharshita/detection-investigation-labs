@@ -307,6 +307,7 @@ There's still a gap. An attacker running as SYSTEM who names their task under `\
 - The anomaly baseline is almost zero because the VM was off most of the time.
 - There's no real sign-in data, so impossible travel was only tested on made-up rows.
 - Screenshots 65 and 67 don't show the final Resolved status and classification; screenshot 68 does.
+- The NSG rule export in `rules/` was saved before ATT&CK v19, so it still shows Defense Evasion / T1562.007. The current mapping is T1686.001 under Defense         Impairment.
 
 ## What I actually learned from this
 
