@@ -12,7 +12,7 @@ It reads the log line by line and pulls out:
 
 It also flags any IP with at least a set number of failed logins, so it works as a small brute-force detection.
 
-The sample log is made up. The IPs come from ranges reserved for documentation, so nothing in here is real.
+The sample log is made up. Most IPs come from ranges reserved for documentation (203.0.113.0/24 and 198.51.100.0/24), and 192.168.1.x is a private range, so nothing in here is real.
 
 ## How to run it
 
